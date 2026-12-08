@@ -8,7 +8,7 @@
   'FILL' 0,
   'wght' 400,
   'GRAD' 0,
-  'opsz' 24
+  'opsz' 24,
 }
 
 .peralta-regular {
@@ -123,6 +123,7 @@ header div{
 }
 
 .cols{
+    background-color:#f5f4ff;
     border:1px solid #e5e7f3;
     border-radius: 12px;
 }
@@ -135,4 +136,41 @@ header div{
     padding:10px 15px;
     border-radius: 12px;
     font-weight:900;
+}
+
+.todos{
+    display:flex;
+    flex-direction:column;
+    padding:0px 10px;
+    min-height:350px;
+}
+
+.todoElStyle{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background-color:white;
+    margin:10px 0px;
+    padding:10px;
+    border-radius: 12px;
+}
+
+
+.extraInfoStyle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.priorityDivStyle{
+    padding:4px 10px;
+    border-radius: 8px;
+}
+
+.dateDivStyle{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    color:#505685;
+    font-size:16px;
 }

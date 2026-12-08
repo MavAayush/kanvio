@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo Pulse</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check_box,task_alt,play_circle,check_circle,visibility">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check_box,task_alt,play_circle,check_circle,visibility,calendar_today">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Coiny&family=Peralta&display=swap" rel="stylesheet">
 </head>
 <body>
-
     <header>
         <div>
             <span class="material-symbols-outlined">check_box</span>
@@ -25,7 +24,6 @@
     </header>
 
     <div id="main">
-
         <div id="starter">
 
             <div id="starterText">
@@ -38,7 +36,6 @@
 
             <div id="starterOpts">
                 <input type="text" id="inputBox" placeholder="Enter task title...">
-                
                 <div style="display:flex; align-items:center;">
                     <label for="selectBox" style="color:#505685;">Priority</label>
                     <select id="selectBox" name="priority">
@@ -47,54 +44,47 @@
                         <option value="high">High</option>
                     </select>
                 </div>
-
-                <button>Add Task</button>
-
+                <button id="addBtn">Add Task</button>
             </div>
-        </div>
 
+        </div>
 
         <div id="content">
 
-            <div class="cols" id="inProgress">
+            <div class="cols">
 
                 <div class="colHeading" style="background-color:#e0e8fc">
                     <span class="material-symbols-outlined">play_circle</span>
                     <span>In Progress</span>
                 </div>
+                <div class="todos" id="inProgress"></div>
 
-                <div class="todos"></div>
             </div>
 
-            <div class="cols" id="underRev">
+            <div class="cols">
 
                 <div class="colHeading" style="background-color:#fff5e2">
                     <span class="material-symbols-outlined">visibility</span>
                     <span>Under Review</span>
                 </div>
+                <div class="todos"  id="underRev"></div>
 
-                <div class="todos"></div>
             </div>
 
-            <div class="cols" id="completed">
+            <div class="cols">
 
                 <div class="colHeading" style="background-color:#dcfae6">
                     <span class="material-symbols-outlined">check_circle</span>
                     <span>Completed</span>
                 </div>
+                <div class="todos"  id="completed"></div>
 
-                <div class="todos"></div>
             </div>
-
 
             <div id="progressCol"></div>
 
-
         </div>
-
     </div>
-
-    
 </body>
 <script src="script.js"></script>
 </html>

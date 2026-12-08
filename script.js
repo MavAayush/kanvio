@@ -1,9 +1,10 @@
 const addBtn = document.querySelector("#addBtn");
+const todoDropZone = document.querySelectorAll(".todos");
 
-
-
+let draggableTodo = null;
 function createTodo(inputVal,selectVal){
     const todoEl = document.createElement("div");
+    todoEl.setAttribute("draggable","true");
     todoEl.classList.add("todoElStyle");
 
     const title = document.createElement("h4");
@@ -14,7 +15,7 @@ function createTodo(inputVal,selectVal){
 
     const myDate = new Date();
     const dateDiv = document.createElement("div");
-    dateDiv.innerHTML = `<span class="material-symbols-outlined">calendar_today</span>
+    dateDiv.innerHTML = `<span class="material-symbols-outlined" style="font-size:16px";>calendar_today</span>
                         <span>${myDate.toLocaleDateString()}</span>`
     dateDiv.classList.add("dateDivStyle");
 
@@ -43,10 +44,13 @@ function createTodo(inputVal,selectVal){
     todoEl.appendChild(title);
     todoEl.appendChild(extraInfo);
 
+    todoEl.addEventListener("dragstart",(evt)=>{
+        draggableTodo = evt.target;
+    })
+
     document.querySelector("#inProgress").appendChild(todoEl);
-
+    document.querySelector("#inputBox").value = "";
 }
-
 
 
 addBtn.addEventListener("click",()=>{
@@ -58,3 +62,20 @@ addBtn.addEventListener("click",()=>{
     }
     createTodo(inputVal,selectVal);
 })
+
+
+
+todoDropZone.forEach((dropZone)=>{
+    dropZone.addEventListener("dragover",(evt)=>{
+        evt.preventDefault();
+    })
+
+    dropZone.addEventListener("drop",()=>{
+        dropZone.appendChild(draggableTodo); 
+        if(dropZone.id == "completed"){
+            draggableTodo.firstElementChild.style.textDecoration = "line-through";
+        }
+        draggableTodo = null;
+    })
+})
+

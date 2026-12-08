@@ -26,11 +26,6 @@
 }
 
 
-
-
-
-
-
 header{
     display:flex;
     justify-content:space-between;
@@ -46,13 +41,6 @@ header div{
     justify-content:center;
     gap:20px;
 }
-
-
-
-
-
-
-
 
 
 #starter{
@@ -105,13 +93,6 @@ header div{
     border:1px solid #e5e7f3;
     cursor:pointer;
 }
-
-
-
-
-
-
-
 
 
 #content{

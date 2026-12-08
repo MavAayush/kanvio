@@ -193,7 +193,6 @@ function updateTime(){
         const days = Math.floor(difference / 86400000);
 
         if (minutes < 1) {
-            console.log("hii")
             todo.lastElementChild.lastElementChild.innerText = "Just now";
         }
         else if (minutes < 60) {

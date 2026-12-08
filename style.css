@@ -1,0 +1,138 @@
+*{
+    margin:0;
+    padding:0;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+.peralta-regular {
+  font-family: "Peralta", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size:24px;
+}
+
+.coiny-regular {
+  font-family: "Coiny", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size:24px;
+}
+
+
+
+
+
+
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background-color:#6460f2;
+    color:white;
+}
+
+header div{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+}
+
+
+
+
+
+
+
+
+
+#starter{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background-color:#f8f8fe;
+}
+
+#starterText div{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+#starterOpts{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:15px;
+    border-radius: 12px;
+    background-color:white;
+    width:50%;
+}
+
+#starterOpts div{
+    display:flex;
+    gap:10px;
+}
+
+#starterOpts input{
+    padding:10px;
+    border-radius: 8px;
+    border:1px solid #e5e7f3;
+    color:#505685;
+    width:45%;
+}
+
+#starterOpts select{
+    padding:10px;
+    border-radius: 8px;
+    border:1px solid #e5e7f3;
+}
+
+#starterOpts button{
+    padding:10px;
+    border-radius: 8px;
+    background-color:#524efa;
+    color:white;
+    border:1px solid #e5e7f3;
+    cursor:pointer;
+}
+
+
+
+
+
+
+
+
+
+#content{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 1fr;
+    gap:15px;
+    padding:15px 40px;
+    background-color:white;
+}
+
+.cols{
+    border:1px solid #e5e7f3;
+    border-radius: 12px;
+}
+
+
+.colHeading{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    padding:10px 15px;
+    border-radius: 12px;
+    font-weight:900;
+}

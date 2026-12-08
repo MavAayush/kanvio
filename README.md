@@ -1,4 +1,4 @@
-# Todo Pulse
+# Kanvio
 
 A Kanban-style task manager built with HTML, CSS, and JavaScript. Add tasks with a priority, drag them across workflow stages, and track your progress in real time.
 
@@ -22,14 +22,14 @@ A Kanban-style task manager built with HTML, CSS, and JavaScript. Add tasks with
 ## Project Structure
 
 ```
-todo-pulse/
+kanvio/
 ├── index.html    # Page structure
 ├── style.css     # Layout and styling
 ├── script.js     # Task logic, drag and drop, progress tracking
 └── README.md
 ```
 
-![Todo Pulse dashboard](screenshot/dashboard.png)
+![Todo kanvio dashboard](screenshot/dashboard.png)
 
 ## How to Use
 

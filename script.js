@@ -1,6 +1,12 @@
 const addBtn = document.querySelector("#addBtn");
 const todoDropZone = document.querySelectorAll(".todos");
 
+let lowCount = 0;
+let medCount = 0;
+let highCount = 0;
+let completedCount = 0;
+
+
 let draggableTodo = null;
 function createTodo(inputVal,selectVal){
     const todoEl = document.createElement("div");
@@ -25,16 +31,19 @@ function createTodo(inputVal,selectVal){
         priorityDiv.innerText = "High";
         priorityDiv.style.backgroundColor = "#fededf";
         priorityDiv.style.color = "#d00003";
+        highCount++;
     }
     else if(selectVal == "medium"){
         priorityDiv.innerText = "Medium";
         priorityDiv.style.backgroundColor = "#fff2d7";
         priorityDiv.style.color = "#ba5b00";
+        medCount++;
     }
     else{
         priorityDiv.innerText = "Low";
         priorityDiv.style.backgroundColor = "#defbe8";
         priorityDiv.style.color = "#0bbf31";
+        lowCount++;
     }
     priorityDiv.classList.add("priorityDivStyle");
 
@@ -50,6 +59,11 @@ function createTodo(inputVal,selectVal){
 
     document.querySelector("#inProgress").appendChild(todoEl);
     document.querySelector("#inputBox").value = "";
+
+
+    updateProgessBar();
+
+
 }
 
 
@@ -64,7 +78,6 @@ addBtn.addEventListener("click",()=>{
 })
 
 
-
 todoDropZone.forEach((dropZone)=>{
     dropZone.addEventListener("dragover",(evt)=>{
         evt.preventDefault();
@@ -72,10 +85,40 @@ todoDropZone.forEach((dropZone)=>{
 
     dropZone.addEventListener("drop",()=>{
         dropZone.appendChild(draggableTodo); 
+
         if(dropZone.id == "completed"){
             draggableTodo.firstElementChild.style.textDecoration = "line-through";
+            completedCount++;
         }
         draggableTodo = null;
+        updateProgessBar();
     })
 })
 
+
+function updateProgessBar(){
+    let totalTask = lowCount + medCount + highCount;
+
+    let compPercentage = Math.trunc((completedCount/totalTask)*100);
+    const progPer = document.querySelector("#progPerStyle");
+    progPer.innerText = `${compPercentage}%`;
+
+
+    const span = document.querySelector("#progBarSpan");
+    span.innerText = `${completedCount} of ${totalTask} tasks completed.`
+
+    const progBarDiv = document.querySelector("#progBarDiv");
+    progBarDiv.innerHTML = "";
+    const bar = document.createElement("div");
+    bar.style.width = `${compPercentage}%`;
+    bar.style.height = "100%";
+    bar.style.backgroundColor = "#9670f1";
+    bar.style.borderRadius = "12px";
+    progBarDiv.appendChild(bar);
+
+
+    const priCount = document.querySelector("#priCount");
+    priCount.innerHTML = `<div><span>Low</span><span>${lowCount}</span></div>
+                          <div><span>Medium</span><span>${medCount}</span></div>
+                          <div><span>High</span><span>${highCount}</span></div>`
+}

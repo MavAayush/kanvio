@@ -29,6 +29,8 @@ todo-pulse/
 └── README.md
 ```
 
+![Todo Pulse dashboard](screenshot/dashboard.png)
+
 ## How to Use
 
 1. Type a task title in the input box.
